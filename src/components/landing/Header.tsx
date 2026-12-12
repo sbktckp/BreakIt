@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 const LINKS = [
+  { name: "Try it", href: "#try" },
   { name: "How it works", href: "#how" },
   { name: "Catches", href: "#catches" },
   { name: "Demo", href: "#demo" },

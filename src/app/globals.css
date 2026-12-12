@@ -781,3 +781,11 @@ h3 {
 .verdict-card.passed { border-color: #3ecf8e; }
 .history { list-style: none; padding: 0; margin: 0; }
 .history li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
+
+#try { scroll-margin-top: 60px; }
+.play { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; align-items: stretch; }
+.bugs { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+.bugs button { background: transparent; color: var(--ivory); border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; font: 600 13px var(--font-montserrat), sans-serif; cursor: pointer; }
+.bugs button[aria-pressed="true"] { border-color: var(--saffron); color: var(--saffron); }
+.form .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.form .actions .button { margin-top: 8px; }
