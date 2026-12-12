@@ -9,6 +9,7 @@ const LINKS = [
   { name: "How it works", href: "#how" },
   { name: "Catches", href: "#catches" },
   { name: "Demo", href: "#demo" },
+  { name: "FAQ", href: "#faq" },
   { name: "GitHub", href: "https://github.com/sbktckp/BreakIt" },
 ];
 

@@ -612,20 +612,6 @@ h3 {
   color: rgb(255 255 255 / 68%);
 }
 
-.foot {
-  background: var(--navy);
-  color: var(--stone);
-  text-align: center;
-  padding: 40px 20px;
-  font-size: 13px;
-  border-top: 1px solid var(--line);
-}
-
-.foot img {
-  max-width: 100%;
-  height: auto;
-}
-
 .signin {
   position: relative;
   isolation: isolate;
@@ -790,3 +776,54 @@ h3 {
 .form .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .form .actions .button { margin-top: 8px; }
 .copy { margin-left: 8px; background: none; border: 0; padding: 0; color: var(--saffron); cursor: pointer; font: 12px var(--font-montserrat), sans-serif; }
+
+.by-group { display: inline-block; margin-bottom: 20px; padding: 6px 14px; border: 1px solid rgb(255 255 255 / 18%); border-radius: 999px; background: rgb(255 255 255 / 5%); color: rgb(255 255 255 / 80%); font-size: 12px; font-weight: 600; text-decoration: none; }
+.by-group:hover { border-color: var(--saffron); color: #fff; }
+.hero .by-group + .eyebrow { margin-top: 0; }
+
+.stats { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding-block: 34px; margin-block: 0; }
+.stats li { text-align: center; }
+.stats b { display: block; font: 800 40px/1.1 var(--font-geist), sans-serif; }
+.stats span { font-size: 13px; color: rgb(15 45 70 / 65%); }
+
+#faq { max-width: 800px; padding-bottom: 88px; scroll-margin-top: 40px; }
+.faq details { background: #fff; border: 1px solid rgb(15 45 70 / 10%); border-radius: 16px; padding: 16px 20px; margin-bottom: 10px; }
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq details p { margin: 10px 0 0; font-size: 14px; color: rgb(15 45 70 / 70%); }
+
+.foot { background: var(--ivory); color: var(--navy); overflow: hidden; font-size: 14px; }
+.stripe { display: flex; height: 6px; }
+.stripe i { flex: 1; background: var(--saffron); }
+.stripe i + i { background: var(--teal); }
+.foot-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 40px 32px; padding-block: 64px 48px; }
+.foot-brand img { max-width: 100%; height: auto; }
+.foot-brand p { max-width: 36ch; color: rgb(15 45 70 / 70%); }
+.foot-mail { display: inline-flex; align-items: center; gap: 8px; color: var(--navy); text-decoration: none; font-weight: 500; }
+.foot-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.foot .button { color: var(--navy); background: var(--saffron); box-shadow: none; }
+.foot .button.outline { background: transparent; border-color: rgb(15 45 70 / 20%); }
+.foot h4 { margin: 0 0 18px; color: var(--teal); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+.foot ul { list-style: none; margin: 0; padding: 0; }
+.foot li a { display: inline-flex; align-items: center; gap: 4px; min-height: 34px; color: rgb(15 45 70 / 70%); text-decoration: none; transition: translate 0.2s, color 0.2s; }
+.foot li a:hover { color: var(--navy); translate: 4px 0; }
+.foot li svg { color: var(--saffron); opacity: 0; transition: opacity 0.2s; }
+.foot li a:hover svg, .foot li a:focus-visible svg { opacity: 1; }
+.foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-block: 18px; border-top: 1px solid rgb(15 45 70 / 10%); font-size: 12px; color: rgb(15 45 70 / 60%); }
+.foot-base p { margin: 0; }
+.foot-base a { display: inline-flex; align-items: center; gap: 6px; color: inherit; font-weight: 600; text-decoration: none; }
+
+@property --flow { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@keyframes flow { to { --flow: var(--word-width); } }
+.wordmark { display: flex; justify-content: space-between; padding: 40px 0 16px; font: 800 clamp(3.5rem, 17vw, 15rem)/0.9 var(--font-geist), sans-serif; user-select: none; touch-action: pan-y; animation: flow 8s linear infinite; }
+.wordmark > span { display: inline-block; }
+.glyph { display: inline-block; cursor: pointer; padding: 0.08em 0.06em; margin: -0.08em -0.06em; background-image: linear-gradient(90deg, var(--saffron), var(--teal), var(--navy), var(--teal), var(--saffron)); background-repeat: repeat-x; background-size: var(--word-width) 100%; background-clip: text; color: transparent; transition: transform 0.2s ease-out; }
+
+@media (max-width: 860px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .foot-grid { grid-template-columns: repeat(2, 1fr); }
+  .foot-brand { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark { animation: none; }
+}
