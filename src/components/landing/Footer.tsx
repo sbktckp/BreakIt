@@ -26,6 +26,7 @@ const COLUMNS = [
       ["Contributing", `${REPO}/blob/main/CONTRIBUTING.md`],
       ["Report an issue", `${REPO}/issues`],
       ["MIT license", `${REPO}/blob/main/LICENSE`],
+      ["Privacy", "/privacy"],
     ],
   },
   {
