@@ -57,7 +57,7 @@ export function Playground() {
       <div className="play">
         <section className="card">
           <p>{puzzle.statement}</p>
-          <p className="muted label">Pick a wrong solution to attack</p>
+          <p className="muted">Pick a wrong solution to attack</p>
           <div className="bugs">
             {puzzle.bugs.map((b) => (
               <button
@@ -132,11 +132,11 @@ export function Playground() {
                   </h2>
                   <div className="grid">
                     <div>
-                      <div className="muted label">Correct answer</div>
+                      <div className="muted">Correct answer</div>
                       <pre>{outcome.expected}</pre>
                     </div>
                     <div>
-                      <div className="muted label">{bug.name} prints</div>
+                      <div className="muted">{bug.name} prints</div>
                       <pre className={wrong ? "WA" : "AC"}>{outcome.got}</pre>
                     </div>
                   </div>
