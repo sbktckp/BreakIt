@@ -5,6 +5,7 @@ import { Explorer, type DemoRecord } from "@/components/Explorer";
 import { Header } from "@/components/landing/Header";
 import { Hero } from "@/components/landing/Hero";
 import { Magnetic, Motion, Reveal } from "@/components/landing/motion";
+import { Playground } from "@/components/landing/Playground";
 import reports from "@/data/reports.json";
 
 const records = reports as unknown as DemoRecord[];
@@ -29,6 +30,16 @@ export default function Landing() {
       <Header />
       <main>
         <Hero title={records[0].title} report={records[0].report} />
+
+        <section id="try" className="dark">
+          <div className="page">
+            <Reveal>
+              <h2 className="demo-title">Break one yourself</h2>
+              <p className="muted center">No account needed. Write a test that a wrong solution fails.</p>
+            </Reveal>
+            <Playground />
+          </div>
+        </section>
 
         <section id="how" className="wrap section">
           <Reveal>

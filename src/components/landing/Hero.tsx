@@ -84,8 +84,8 @@ export function Hero({ title, report }: { title: string; report: Report }) {
               </Link>
             </Magnetic>
             <Magnetic>
-              <a href="#demo" className="button glass">
-                See the demo
+              <a href="#try" className="button glass">
+                Try it, no sign-in
               </a>
             </Magnetic>
           </motion.div>
