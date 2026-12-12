@@ -1,0 +1,346 @@
+[
+  {
+    "id": "max-subarray",
+    "title": "Maximum Subarray Sum",
+    "statement": "Given n integers, print the largest sum of a non-empty contiguous subarray.",
+    "constraints": "1 ≤ n ≤ 200000, |a[i]| ≤ 1000000000",
+    "report": {
+      "columns": [
+        "Sample only",
+        "Random small",
+        "Single element",
+        "All negative",
+        "Extreme values",
+        "Max size"
+      ],
+      "rows": [
+        {
+          "name": "Starts best at 0",
+          "misconception": "Assumes the answer is never negative, so all-negative arrays print 0.",
+          "cells": {
+            "Sample only": "AC",
+            "Random small": "WA",
+            "Single element": "WA",
+            "All negative": "WA",
+            "Extreme values": "AC",
+            "Max size": "AC"
+          },
+          "killedBy": [
+            "Random small",
+            "Single element",
+            "All negative"
+          ],
+          "counterexample": {
+            "strategy": "Random small",
+            "why": "General logic errors",
+            "verdict": "WA",
+            "input": "1\n-1\n",
+            "expected": "-1",
+            "got": "0",
+            "originalSize": 5,
+            "size": 5,
+            "runs": 4
+          }
+        },
+        {
+          "name": "32-bit overflow",
+          "misconception": "Uses int for sums that can reach 2×10^14.",
+          "cells": {
+            "Sample only": "AC",
+            "Random small": "AC",
+            "Single element": "AC",
+            "All negative": "AC",
+            "Extreme values": "WA",
+            "Max size": "WA"
+          },
+          "killedBy": [
+            "Extreme values",
+            "Max size"
+          ],
+          "counterexample": {
+            "strategy": "Extreme values",
+            "why": "32-bit integer overflow",
+            "verdict": "WA",
+            "input": "3\n249999984 999999997 999999996\n",
+            "expected": "2249999977",
+            "got": "1249999981",
+            "originalSize": 43,
+            "size": 32,
+            "runs": 120
+          }
+        },
+        {
+          "name": "Quadratic brute force",
+          "misconception": "Tries every subarray, which is too slow for n = 200000.",
+          "cells": {
+            "Sample only": "AC",
+            "Random small": "AC",
+            "Single element": "AC",
+            "All negative": "AC",
+            "Extreme values": "AC",
+            "Max size": "TLE"
+          },
+          "killedBy": [
+            "Max size"
+          ],
+          "counterexample": {
+            "strategy": "Max size",
+            "why": "Too-slow (quadratic) approaches",
+            "verdict": "TLE",
+            "input": "200000\n955765154 -673974370 -223288963 -764804746 -197514837 -351350154 315102938 18129009 63088034 -847775082 615981523 708477394 -454426911 -671462060 -393486988 787948322 -420121177 -712541728 309153135 98121780 -350765819 -759668738 -717312577 -865143109 -398346155 351216011 302886890 -766322702 16341058 46473474 -576320533 584396981 -495316706 983307707 908016595 740019818 -992585478 -634057884 -943298806 968502880 -340564400 441349932 730817998 -812294888 -498782950 739538252 590427621 583643471 -558387499 -807473984 -701725110 -182673594 85108840 -425408824 769072726 -375601010 81821145 … (2078058 characters)",
+            "expected": "220076558758",
+            "got": "no answer within 2000 ms"
+          }
+        },
+        {
+          "name": "Total or max element",
+          "misconception": "Assumes the best segment is either one element or the whole array.",
+          "cells": {
+            "Sample only": "WA",
+            "Random small": "WA",
+            "Single element": "AC",
+            "All negative": "AC",
+            "Extreme values": "AC",
+            "Max size": "WA"
+          },
+          "killedBy": [
+            "Sample only",
+            "Random small",
+            "Max size"
+          ],
+          "counterexample": {
+            "strategy": "Sample only",
+            "why": "What a setter usually starts with",
+            "verdict": "WA",
+            "input": "3\n-1 1 1\n",
+            "expected": "2",
+            "got": "1",
+            "originalSize": 24,
+            "size": 9,
+            "runs": 28
+          }
+        }
+      ],
+      "referenceFailures": [],
+      "testCount": 18,
+      "score": {
+        "total": 4,
+        "sampleOnly": 1,
+        "all": 4
+      },
+      "survivors": []
+    }
+  },
+  {
+    "id": "coin-change",
+    "title": "Minimum Coins",
+    "statement": "Given coin values (unlimited supply) and an amount, print the fewest coins that make the amount, or -1.",
+    "constraints": "1 ≤ n ≤ 20, 1 ≤ coin ≤ 10000, 0 ≤ amount ≤ 10000",
+    "report": {
+      "columns": [
+        "Sample only",
+        "Random small",
+        "Greedy trap",
+        "Unreachable",
+        "Zero amount",
+        "Max size"
+      ],
+      "rows": [
+        {
+          "name": "Greedy by largest coin",
+          "misconception": "Assumes taking the largest coin first is always optimal.",
+          "cells": {
+            "Sample only": "AC",
+            "Random small": "WA",
+            "Greedy trap": "WA",
+            "Unreachable": "AC",
+            "Zero amount": "AC",
+            "Max size": "AC"
+          },
+          "killedBy": [
+            "Random small",
+            "Greedy trap"
+          ],
+          "counterexample": {
+            "strategy": "Random small",
+            "why": "General logic errors",
+            "verdict": "WA",
+            "input": "2 14\n2 11\n",
+            "expected": "7",
+            "got": "-1",
+            "originalSize": 12,
+            "size": 10,
+            "runs": 47
+          }
+        },
+        {
+          "name": "Never prints -1",
+          "misconception": "Assumes every amount can be made, so the internal infinity leaks out.",
+          "cells": {
+            "Sample only": "AC",
+            "Random small": "WA",
+            "Greedy trap": "AC",
+            "Unreachable": "WA",
+            "Zero amount": "AC",
+            "Max size": "AC"
+          },
+          "killedBy": [
+            "Random small",
+            "Unreachable"
+          ],
+          "counterexample": {
+            "strategy": "Random small",
+            "why": "General logic errors",
+            "verdict": "WA",
+            "input": "1 1\n2\n",
+            "expected": "-1",
+            "got": "1000000",
+            "originalSize": 9,
+            "size": 6,
+            "runs": 8
+          }
+        },
+        {
+          "name": "Recursion without memo",
+          "misconception": "Explores every combination, which takes exponential time.",
+          "cells": {
+            "Sample only": "AC",
+            "Random small": "AC",
+            "Greedy trap": "AC",
+            "Unreachable": "AC",
+            "Zero amount": "AC",
+            "Max size": "TLE"
+          },
+          "killedBy": [
+            "Max size"
+          ],
+          "counterexample": {
+            "strategy": "Max size",
+            "why": "Exponential recursion",
+            "verdict": "TLE",
+            "input": "20 10000\n1 14 4 32 44 13 50 37 21 16 35 48 47 35 47 42 47 7 3 44\n",
+            "expected": "200",
+            "got": "no answer within 2000 ms"
+          }
+        }
+      ],
+      "referenceFailures": [],
+      "testCount": 18,
+      "score": {
+        "total": 3,
+        "sampleOnly": 0,
+        "all": 3
+      },
+      "survivors": []
+    }
+  },
+  {
+    "id": "intervals",
+    "title": "Activity Selection",
+    "statement": "Given n intervals [l, r), print the most intervals you can pick with no overlap. Touching ends are allowed.",
+    "constraints": "1 ≤ n ≤ 200000, 0 ≤ l < r ≤ 1000000000",
+    "report": {
+      "columns": [
+        "Sample only",
+        "Random small",
+        "Long early interval",
+        "Touching ends",
+        "Single interval",
+        "Max size"
+      ],
+      "rows": [
+        {
+          "name": "Sorts by start",
+          "misconception": "Assumes the earliest start is the best choice.",
+          "cells": {
+            "Sample only": "AC",
+            "Random small": "AC",
+            "Long early interval": "WA",
+            "Touching ends": "AC",
+            "Single interval": "AC",
+            "Max size": "WA"
+          },
+          "killedBy": [
+            "Long early interval",
+            "Max size"
+          ],
+          "counterexample": {
+            "strategy": "Long early interval",
+            "why": "Sorting by start time",
+            "verdict": "WA",
+            "input": "3\n0 2\n0 1\n1 2\n",
+            "expected": "2",
+            "got": "1",
+            "originalSize": 36,
+            "size": 14,
+            "runs": 77
+          }
+        },
+        {
+          "name": "Picks shortest first",
+          "misconception": "Assumes shorter intervals always leave more room (and only checks the last pick).",
+          "cells": {
+            "Sample only": "AC",
+            "Random small": "WA",
+            "Long early interval": "AC",
+            "Touching ends": "AC",
+            "Single interval": "AC",
+            "Max size": "WA"
+          },
+          "killedBy": [
+            "Random small",
+            "Max size"
+          ],
+          "counterexample": {
+            "strategy": "Random small",
+            "why": "General logic errors",
+            "verdict": "WA",
+            "input": "2\n0 2\n15 16\n",
+            "expected": "2",
+            "got": "1",
+            "originalSize": 28,
+            "size": 12,
+            "runs": 76
+          }
+        },
+        {
+          "name": "Strict overlap check",
+          "misconception": "Treats touching intervals as overlapping (> instead of >=).",
+          "cells": {
+            "Sample only": "WA",
+            "Random small": "WA",
+            "Long early interval": "AC",
+            "Touching ends": "WA",
+            "Single interval": "AC",
+            "Max size": "WA"
+          },
+          "killedBy": [
+            "Sample only",
+            "Random small",
+            "Touching ends",
+            "Max size"
+          ],
+          "counterexample": {
+            "strategy": "Sample only",
+            "why": "What a setter usually starts with",
+            "verdict": "WA",
+            "input": "2\n0 3\n3 4\n",
+            "expected": "2",
+            "got": "1",
+            "originalSize": 14,
+            "size": 10,
+            "runs": 20
+          }
+        }
+      ],
+      "referenceFailures": [],
+      "testCount": 18,
+      "score": {
+        "total": 3,
+        "sampleOnly": 1,
+        "all": 3
+      },
+      "survivors": []
+    }
+  }
+]
