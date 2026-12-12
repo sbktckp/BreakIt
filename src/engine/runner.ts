@@ -58,7 +58,7 @@ export async function compile(source: string): Promise<CompileResult> {
   const src = join(work, `${key}.cpp`);
   const exe = join(work, `${key}.exe`);
   writeFileSync(src, source);
-  const built = await exec("g++", ["-O2", "-std=c++14", "-static", "-o", exe, src], "", COMPILE_TIMEOUT);
+  const built = await exec("g++", ["-O2", "-std=c++17", ...(process.platform === "win32" ? ["-static"] : []), "-o", exe, src], "", COMPILE_TIMEOUT);
   if (built.status !== "OK") {
     return { ok: false, error: (built.err || built.status).split(src).join("solution.cpp") };
   }
