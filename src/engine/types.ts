@@ -1,0 +1,63 @@
+export type Verdict = "AC" | "WA" | "TLE" | "RE" | "OLE";
+
+export interface Strategy<D> {
+  name: string;
+  /** The kind of mistake this group of tests is aimed at. */
+  why: string;
+  gen: (random: () => number) => D;
+  /** Stress groups generate one large input instead of several small ones. */
+  stress?: boolean;
+}
+
+export interface Mutant {
+  name: string;
+  misconception: string;
+  code: string;
+}
+
+export interface Problem<D> {
+  id: string;
+  title: string;
+  statement: string;
+  constraints: string;
+  reference: string;
+  mutants: Mutant[];
+  sample?: D;
+  strategies: Strategy<D>[];
+  serialize: (data: D) => string;
+  validate: (data: D) => boolean;
+  /** Candidate smaller versions of a failing input, most aggressive first. */
+  shrink: (data: D) => Iterable<D>;
+  /** Brute-force answer for small inputs, used to test the reference. */
+  oracle?: (data: D) => string;
+}
+
+export interface Counterexample {
+  strategy: string;
+  why: string;
+  verdict: Verdict;
+  input: string;
+  expected: string;
+  got: string;
+  originalSize?: number;
+  size?: number;
+  runs?: number;
+}
+
+export interface Row {
+  name: string;
+  misconception: string;
+  cells: Record<string, Verdict>;
+  killedBy: string[];
+  compileError?: string;
+  counterexample?: Counterexample;
+}
+
+export interface Report {
+  columns: string[];
+  rows: Row[];
+  referenceFailures: { strategy: string; status: Verdict; input: string }[];
+  testCount: number;
+  score: { total: number; sampleOnly: number; all: number };
+  survivors: string[];
+}
