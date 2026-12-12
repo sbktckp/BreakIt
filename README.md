@@ -81,7 +81,7 @@ To use your own Supabase project, change `src/lib/supabase/config.ts`, apply
 - Passing every test is evidence, not a proof of correctness.
 - Custom inputs are integers and integer arrays. Graphs, strings and several
   test cases per file are not supported yet.
-- Output is compared as text after trimming whitespace, so problems with many
+- Output is compared token by token, ignoring whitespace, so problems with many
   valid answers need a checker, which is not supported yet.
 - 15 runs per user per hour; code up to 50,000 characters.
 - Very large stress inputs are not included in the download.
