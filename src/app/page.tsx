@@ -1,7 +1,7 @@
 import { Binary, Crosshair, Gauge, Scissors, Sigma, Split, Timer, Wand2 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { Explorer, type DemoRecord } from "@/components/Explorer";
+import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { Hero } from "@/components/landing/Hero";
 import { Magnetic, Motion, Reveal } from "@/components/landing/motion";
@@ -24,12 +24,40 @@ const CATCHES = [
   [Timer, "Too slow", "Maximum-size inputs that expose quadratic and exponential code."],
 ] as const;
 
+const sum = (key: "sampleOnly" | "all" | "total") => records.reduce((n, r) => n + r.report.score[key], 0);
+
+/** Every number here comes from the recorded runs shown further down. */
+const STATS = [
+  [`${sum("sampleOnly")}/${sum("total")}`, "wrong solutions caught by the sample tests"],
+  [`${sum("all")}/${sum("total")}`, "caught by the generated tests"],
+  [String(records.length), "demo problems with full kill matrices"],
+  ["0", "sign-ups needed to try the playground"],
+] as const;
+
+const FAQ = [
+  ["Does BreakIt solve problems for contestants?", "No. It is a tool for problem setters to use before publication. It does not write or suggest solutions for contestants."],
+  ["If every test passes, is my solution correct?", "Not necessarily. Passing every generated test is strong evidence, not a proof."],
+  ["Where does my code run?", "In a fresh sandbox microVM for each run, with networking turned off. It never runs on the web server."],
+  ["Which input formats work?", "Integers and integer arrays, one value per line. Graphs, strings and several test cases per file are not supported yet."],
+  ["Can I take the tests with me?", "Yes. Sign in, run your problem and download the tests as .in and .out files, along with the shrunk counterexamples."],
+  ["Are there limits?", "15 runs per user per hour, and code up to 50,000 characters."],
+] as const;
+
 export default function Landing() {
   return (
     <Motion>
       <Header />
       <main>
         <Hero title={records[0].title} report={records[0].report} />
+
+        <ul className="stats wrap">
+          {STATS.map(([value, label]) => (
+            <li key={label}>
+              <b>{value}</b>
+              <span>{label}</span>
+            </li>
+          ))}
+        </ul>
 
         <section id="try" className="dark">
           <div className="page">
@@ -90,6 +118,19 @@ export default function Landing() {
           </div>
         </section>
 
+        <section id="faq" className="wrap section faq">
+          <Reveal>
+            <p className="eyebrow center">Questions</p>
+            <h2 className="center">Before you break something</h2>
+          </Reveal>
+          {FAQ.map(([question, answer]) => (
+            <details key={question}>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </section>
+
         <section className="cta">
           <div aria-hidden className="glow glow-a" />
           <Reveal>
@@ -107,14 +148,7 @@ export default function Landing() {
         </section>
       </main>
 
-      <footer className="foot">
-        <Image src="/brand/breakit-logo-dark.svg" alt="BreakIt, by Examlytics Group" width={220} height={65} unoptimized />
-        <p>
-          <a href="https://github.com/sbktckp/BreakIt">Open source, MIT</a> ·{" "}
-          <a href="https://examlytics.in">Examlytics</a>
-        </p>
-        <p>© 2026 Examlytics Group of Companies</p>
-      </footer>
+      <Footer />
     </Motion>
   );
 }
