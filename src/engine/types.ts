@@ -58,6 +58,8 @@ export interface Report {
   rows: Row[];
   referenceFailures: { strategy: string; status: Verdict; input: string }[];
   testCount: number;
+  /** Tests small enough to keep with the report, for download. */
+  tests?: { group: string; input: string; expected: string }[];
   score: { total: number; sampleOnly: number; all: number };
   survivors: string[];
 }
