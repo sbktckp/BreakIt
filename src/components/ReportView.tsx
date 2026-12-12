@@ -1,5 +1,6 @@
 import type { Report } from "@/engine/types";
 import { Counterexamples } from "./Counterexamples";
+import { DownloadTests } from "./DownloadTests";
 import { KillMatrix } from "./KillMatrix";
 import { Strength } from "./Strength";
 
@@ -39,6 +40,7 @@ export function ReportView({ report }: { report: Report }) {
       {modelled.length > 0 && <Strength report={report} />}
       <KillMatrix report={report} />
       <Counterexamples report={report} />
+      <DownloadTests report={report} />
     </>
   );
 }

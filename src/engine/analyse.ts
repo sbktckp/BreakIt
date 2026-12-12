@@ -8,6 +8,7 @@ const TIME_LIMIT = 2000;
 const TESTS_PER_GROUP = 4;
 const SHRINK_BUDGET = 120;
 const PREVIEW = 600;
+const KEEP = 4000;
 export const SAMPLE_GROUP = "Sample only";
 
 const clip = (text: string) =>
@@ -146,6 +147,9 @@ export async function analyse<D>(
     rows,
     referenceFailures,
     testCount: tests.length,
+    tests: tests
+      .filter((test) => test.input.length <= KEEP && test.expected.length <= KEEP)
+      .map(({ group, input, expected }) => ({ group, input, expected })),
     score: {
       total: scored.length,
       sampleOnly: scored.filter((row) => row.killedBy.includes(SAMPLE_GROUP)).length,

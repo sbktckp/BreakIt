@@ -1,4 +1,5 @@
 import type { Report } from "@/engine/types";
+import { CopyButton } from "./CopyButton";
 
 export function Counterexamples({ report }: { report: Report }) {
   return (
@@ -20,7 +21,10 @@ export function Counterexamples({ report }: { report: Report }) {
             <div className="grid">
               {(["input", "expected", "got"] as const).map((key) => (
                 <div key={key}>
-                  <div className="muted label">{key}</div>
+                  <div className="muted">
+                    <span className="label">{key}</span>
+                    {key === "input" && !example.input.includes("…") && <CopyButton text={example.input} />}
+                  </div>
                   <pre>{example[key]}</pre>
                 </div>
               ))}
