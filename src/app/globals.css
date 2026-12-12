@@ -767,3 +767,17 @@ h3 {
     animation: none;
   }
 }
+
+.form { display: flex; flex-direction: column; gap: 8px; }
+.form label { font-size: 14px; font-weight: 600; margin-top: 8px; }
+.form select, .form textarea { width: 100%; background: var(--navy); color: var(--ivory); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font: inherit; }
+.form textarea { font: 13px/1.5 Consolas, monospace; resize: vertical; }
+.form .button { align-self: flex-start; margin-top: 12px; }
+.form code { background: var(--navy); }
+.check { display: flex; gap: 8px; align-items: center; }
+.link { align-self: flex-start; background: none; border: 0; padding: 0; color: var(--saffron); text-decoration: underline; cursor: pointer; font: 13px var(--font-montserrat), sans-serif; }
+.error-dark { color: #ffb3c0; white-space: pre-wrap; }
+.verdict-card.failed { border-color: #e4495f; }
+.verdict-card.passed { border-color: #3ecf8e; }
+.history { list-style: none; padding: 0; margin: 0; }
+.history li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
