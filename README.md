@@ -1,3 +1,5 @@
+<p><img src="public/brand/breakit-logo-light.svg" alt="BreakIt, by Examlytics Group" width="380"></p>
+
 # BreakIt
 
 We test your tests, before contestants do.
