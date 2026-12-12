@@ -827,3 +827,5 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   .wordmark { animation: none; }
 }
+
+.gsi-slot { display: flex; justify-content: center; min-height: 44px; margin-block: 16px; }
