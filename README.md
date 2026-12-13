@@ -2,7 +2,7 @@
 
 <p align="center">
   <b>We test your tests</b><br>
-  HOLOCRON 2026, Problem Statement 4
+  An open source initiative by Examlytics Group of Companies
 </p>
 
 <p align="center">
@@ -23,46 +23,26 @@ BreakIt is a tool for competitive programming **problem setters**. It finds the
 wrong solutions your test data would let through, and gives you a small input
 that breaks them. It does not write or suggest solutions for contestants.
 
-**Contents:** [Problem statement](#problem-statement) ·
+**Contents:** [Why BreakIt](#why-breakit-exists) ·
 [The idea](#the-idea-in-one-picture) ·
 [Results](#results-on-the-demo-problems) ·
 [How it works](#how-it-works) ·
-[Coverage](#the-problem-statement-point-by-point) ·
+[Coverage](#what-breakit-covers) ·
 [Features](#what-you-can-do) ·
 [Architecture](#architecture) ·
 [Run it](#run-it-locally) ·
 [Limits](#limits)
 
-## Problem statement
+## Why BreakIt exists
 
-> ### 4. Adversarial Test Design and Offline Solution Validation Framework
->
-> Develop an advanced adversarial testing platform that helps competitive
-> programming problem setters evaluate the reliability of their intended
-> solutions and identify weaknesses in their test datasets before publication.
->
-> Conventional testing often verifies a solution against predefined examples and
-> manually constructed edge cases. However, these tests may fail to expose
-> incorrect assumptions, overlooked boundary conditions or implementation errors
-> in alternative approaches.
->
-> The proposed system must analyse the intended algorithm and identify likely
-> incorrect approaches based on common misconceptions and weaknesses in
-> algorithmic reasoning.
->
-> Using this analysis, it should generate targeted adversarial test cases
-> designed to distinguish the intended approach from incorrect implementations.
-> It must also support offline execution and comparison of the intended solution
-> against candidate implementations, identify mismatches, and minimise failing
-> inputs to produce smaller, easier-to-understand counterexamples.
->
-> The challenge is to build a reliable testing framework that does not merely
-> generate large random datasets, but systematically evaluates the strength of
-> test cases and explains which incorrect assumption each test is designed to
-> expose.
+A problem setter usually checks a solution against the examples and a few edge
+cases written by hand. Those tests can miss wrong assumptions, overlooked
+boundary conditions and implementation mistakes, so a wrong solution gets
+Accepted during a contest.
 
-*HOLOCRON 2026. Theme: building AI and technology that strengthens the
-competitive programming ecosystem without enabling cheating.*
+Large random datasets do not fix this on their own. A setter needs to know how
+strong the tests are, and which incorrect assumption each one is meant to
+expose. BreakIt is built to show both, before a problem is published.
 
 ## The idea in one picture
 
@@ -161,11 +141,11 @@ flowchart LR
     B --> D["Candidate prints <b>1</b>"]
 ```
 
-## The problem statement, point by point
+## What BreakIt covers
 
 ✅ covered · 🟡 partly covered
 
-| Expected capability | | How BreakIt does it |
+| Capability | | How BreakIt does it |
 |---|:-:|---|
 | Intended solution analysis | 🟡 | The demo problems have hand-written assumptions. For your own problem, optional Gemini suggestions read your solution. BreakIt does not analyse the algorithm by itself. |
 | Incorrect approach modelling | ✅ | Named wrong solutions, each with its misconception. You can submit your own, and AI can suggest up to three. |
