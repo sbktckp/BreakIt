@@ -63,3 +63,9 @@ export interface Report {
   score: { total: number; sampleOnly: number; all: number };
   survivors: string[];
 }
+
+/** Row name for the submitted solution. Lives here so browser code can use it. */
+export const YOURS = "Your solution";
+
+/** Column holding the setter's own sample test. */
+export const SAMPLE_GROUP = "Sample only";

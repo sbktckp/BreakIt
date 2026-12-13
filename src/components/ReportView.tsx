@@ -1,20 +1,25 @@
+import { YOURS } from "@/engine/types";
 import type { Report } from "@/engine/types";
-import { Counterexamples } from "./Counterexamples";
+import { anchor, Counterexamples } from "./Counterexamples";
 import { DownloadTests } from "./DownloadTests";
 import { KillMatrix } from "./KillMatrix";
 import { Strength } from "./Strength";
 
-const YOURS = "Your solution";
-
-export function ReportView({ report }: { report: Report }) {
+export function ReportView({ report, title }: { report: Report; title: string }) {
   const mine = report.rows.find((r) => r.name === YOURS);
   const modelled = report.rows.filter((r) => r.name !== YOURS && !r.compileError);
+  const stats = [
+    ["Tests run", report.testCount],
+    ["Solutions compared", report.rows.length],
+    ["Broken", report.rows.filter((r) => r.killedBy.length).length],
+    ["Counterexamples", report.rows.filter((r) => r.counterexample).length],
+  ];
   return (
     <>
       {report.rows
         .filter((r) => r.compileError)
         .map((r) => (
-          <section className="card" key={r.name}>
+          <section className="card verdict-card failed" key={r.name}>
             <h2>{r.name}: compile error</h2>
             <pre>{r.compileError}</pre>
           </section>
@@ -24,9 +29,10 @@ export function ReportView({ report }: { report: Report }) {
           <h2>{mine.killedBy.length ? "Your solution fails" : "Your solution passed every test"}</h2>
           <p>
             {mine.killedBy.length
-              ? `Broken by: ${mine.killedBy.join(", ")}. See the counterexample below.`
+              ? `Broken by: ${mine.killedBy.join(", ")}.`
               : `${report.testCount} tests matched the intended solution. This is evidence, not a proof of correctness.`}
           </p>
+          {mine.counterexample && <a href={`#${anchor(report, YOURS)}`}>See the failing input</a>}
         </section>
       )}
       {report.referenceFailures.length > 0 && (
@@ -37,10 +43,18 @@ export function ReportView({ report }: { report: Report }) {
           ))}
         </section>
       )}
+      <dl className="summary">
+        {stats.map(([label, value]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
       {modelled.length > 0 && <Strength report={report} />}
       <KillMatrix report={report} />
       <Counterexamples report={report} />
-      <DownloadTests report={report} />
+      <DownloadTests report={report} title={title} />
     </>
   );
 }
