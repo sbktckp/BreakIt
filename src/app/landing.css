@@ -2,6 +2,7 @@
 /* The hero fills the first screen in blue; the stats start below it. */
 .hero-dark { min-height: 100svh; }
 .hero { padding-block: 104px 80px; }
+.hero h1 { font-size: clamp(46px, 6.7vw, 86px); }
 
 .crack { position: relative; display: inline-block; white-space: nowrap; padding-bottom: 0.14em; margin-bottom: -0.14em; }
 .crack > span { display: inline-block; background-clip: text; color: transparent; }
@@ -43,7 +44,7 @@
 /* Laptop screens: tighten the hero so all of it fits in one view. */
 @media (max-height: 800px) and (min-width: 861px) {
   .hero { padding-block: 92px 68px; }
-  .hero h1 { font-size: clamp(40px, 9.6vh, 72px); margin-bottom: 16px; }
+  .hero h1 { font-size: clamp(44px, 10.9vh, 82px); margin-bottom: 16px; }
   .hero .by-group { margin-bottom: 14px; }
   .hero .lead { font-size: 16px; margin-block: 0; }
   .hero .actions { margin-top: 20px; }
