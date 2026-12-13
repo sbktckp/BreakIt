@@ -12,15 +12,31 @@ const rise = (delay: number) => ({
   transition: { duration: 0.7, delay, ease: EASE },
 });
 
+const SHORT: Record<string, string> = {
+  "Sample only": "Sample",
+  "Random small": "Random",
+  "Single element": "Single",
+  "All negative": "Negative",
+  "Extreme values": "Extreme",
+  "Max size": "Max",
+};
+
 /** The hero card is a live miniature of a real recorded kill matrix. */
 function MatrixCard({ title, report }: { title: string; report: Report }) {
+  const { sampleOnly, all, total } = report.score;
   return (
     <div className="hero-card">
       <div className="hero-card-head">
         <span>{title}</span>
         <span className="chip">recorded run</span>
       </div>
-      <div className="mini" style={{ gridTemplateColumns: `minmax(110px,1.6fr) repeat(${report.columns.length}, 1fr)` }}>
+      <div className="mini" style={{ gridTemplateColumns: `minmax(92px,1.5fr) repeat(${report.columns.length}, minmax(0,1fr))` }}>
+        <b />
+        {report.columns.map((column) => (
+          <em key={column} title={column}>
+            {SHORT[column] ?? column}
+          </em>
+        ))}
         {report.rows.map((row, r) => (
           <div key={row.name} className="mini-row">
             <span>{row.name}</span>
@@ -37,10 +53,32 @@ function MatrixCard({ title, report }: { title: string; report: Report }) {
           </div>
         ))}
       </div>
-      <p>
-        The sample test caught <b>{report.score.sampleOnly}</b> of {report.score.total}. Generated tests caught{" "}
-        <b className="hot">{report.score.all}</b>.
-      </p>
+      <ul className="legend">
+        <li className="AC">Survived</li>
+        <li className="WA">Caught</li>
+        <li className="TLE">Too slow</li>
+      </ul>
+      <dl className="meters">
+        {(
+          [
+            ["Sample test only", sampleOnly, "weak"],
+            ["BreakIt tests", all, "strong"],
+          ] as const
+        ).map(([label, caught, kind], i) => (
+          <div key={kind} className={kind}>
+            <dt>{label}</dt>
+            <dd>
+              {caught}/{total}
+            </dd>
+            <motion.span
+              aria-hidden
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: caught / total }}
+              transition={{ duration: 0.9, delay: 1.2 + i * 0.35, ease: EASE }}
+            />
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }
@@ -73,9 +111,13 @@ export function Hero({ title, report }: { title: string; report: Report }) {
             For competitive programming problem setters
           </motion.p>
           <motion.h1 {...rise(0.15)}>
-            Your tests passed.
+            We test
             <br />
-            <span className="gradient-text">Are they any good?</span>
+            {/* The logo's fracture, cut through the words it is about. */}
+            <span className="crack">
+              <span>your tests.</span>
+              <span aria-hidden>your tests.</span>
+            </span>
           </motion.h1>
           <motion.p className="lead" {...rise(0.3)}>
             Weak test data lets wrong solutions get Accepted. BreakIt attacks your test set before

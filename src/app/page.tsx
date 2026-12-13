@@ -7,6 +7,7 @@ import { Hero } from "@/components/landing/Hero";
 import { Magnetic, Motion, Reveal } from "@/components/landing/motion";
 import { Playground } from "@/components/landing/Playground";
 import reports from "@/data/reports.json";
+import "./landing.css";
 
 const records = reports as unknown as DemoRecord[];
 
@@ -134,7 +135,7 @@ export default function Landing() {
         <section className="cta">
           <div aria-hidden className="glow glow-a" />
           <Reveal>
-            <h2>Publish problems you can defend.</h2>
+            <h2>We test your tests.</h2>
             <p>
               BreakIt works for problem setters before publication. It does not solve problems for
               contestants. Passing every generated test is strong evidence, not a proof.

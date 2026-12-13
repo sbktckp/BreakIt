@@ -1,0 +1,47 @@
+/* Landing page only. */
+.hero-dark { min-height: min(100svh, 900px); }
+.hero { padding-block: 130px 118px; }
+
+.crack { position: relative; display: inline-block; white-space: nowrap; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.crack > span { display: inline-block; background-clip: text; color: transparent; }
+.crack > span:first-child {
+  background-image: linear-gradient(90deg, #f2620f, #ffb534);
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 57% 56%, 49% 47%, 0 59%);
+  animation: snap 0.7s 1s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.crack > span:last-child {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(90deg, #f2620f, #ffb534);
+  clip-path: polygon(0 61.5%, 49% 49.5%, 57% 58.5%, 100% 47.5%, 100% 100%, 0 100%);
+}
+@keyframes snap { to { translate: 0.035em -0.006em; } }
+
+.hero-card { padding: 22px; }
+.mini { gap: 6px 5px; }
+.mini em { font-style: normal; font-size: 10px; text-align: center; color: rgb(255 255 255 / 55%); overflow: hidden; text-overflow: ellipsis; }
+.legend { list-style: none; display: flex; gap: 16px; padding: 0; margin: 16px 0 0; font-size: 12px; color: rgb(255 255 255 / 60%); }
+.legend li { display: flex; align-items: center; gap: 6px; background: none; color: inherit; }
+.legend li::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: rgb(46 125 143 / 55%); }
+.legend li.WA::before { background: #e4495f; }
+.legend li.TLE::before { background: var(--saffron); }
+.meters { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / 12%); display: grid; gap: 12px; }
+.meters div { display: grid; grid-template-columns: 1fr auto; gap: 4px; font-size: 13px; color: rgb(255 255 255 / 70%); }
+.meters dd { margin: 0; font: 800 15px var(--font-geist), sans-serif; color: #fff; }
+.meters span { grid-column: 1 / -1; height: 8px; border-radius: 8px; transform-origin: left; background: rgb(255 255 255 / 40%); }
+.meters .strong span { background: linear-gradient(90deg, #f2620f, #ffb534); }
+.meters .strong dd { color: #ffb534; }
+
+.stats { position: relative; z-index: 5; width: min(1080px, 100% - 32px); margin: -56px auto 0; padding: 26px 20px; background: #fff; border: 1px solid rgb(15 45 70 / 10%); border-radius: 24px; box-shadow: 0 24px 60px rgb(15 45 70 / 14%); }
+.stats li + li { border-left: 1px solid rgb(15 45 70 / 10%); }
+.stats li { padding-inline: 10px; }
+.stats li:nth-child(2) b { color: #e5720c; }
+
+@media (max-width: 860px) {
+  .hero { padding-block: 110px 96px; }
+  .stats li:nth-child(odd) { border-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crack > span:first-child { animation: none; translate: 0.035em -0.006em; }
+}
