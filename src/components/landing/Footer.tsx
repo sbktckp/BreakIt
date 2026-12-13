@@ -180,7 +180,7 @@ export function Footer() {
         </div>
         <div className="foot-base">
           <p>© {new Date().getFullYear()} Examlytics Group of Companies. All rights reserved.</p>
-          <p>Made in India, for every problem setter.</p>
+          <p>We test your tests.</p>
           <a href="#top">
             Back to top <ArrowUp size={14} />
           </a>

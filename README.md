@@ -1,7 +1,7 @@
 <p align="center"><img src="public/brand/breakit-logo-light.svg" alt="BreakIt, by Examlytics Group" width="380"></p>
 
 <p align="center">
-  <b>We test your tests, before contestants do.</b><br>
+  <b>We test your tests</b><br>
   HOLOCRON 2026, Problem Statement 4
 </p>
 

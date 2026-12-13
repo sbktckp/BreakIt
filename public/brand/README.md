@@ -1,7 +1,10 @@
 # BreakIt brand
 
-A "B" snapped in two: the upper plane is the attack, the lower plane is the
-proof, and the grey fault line between them is the counterexample.
+A "B" snapped in two: the top half is knocked sideways, and the fracture between
+the halves is the counterexample. The tagline is "We test your tests".
+
+The mark is generated: after changing it in `scripts/build-brand.mjs`, run
+`node scripts/build-brand.mjs .`
 
 | File | Use |
 |---|---|
