@@ -89,7 +89,7 @@ export function Insights({ report }: { report: Report }) {
         <section className="card">
           <h2>How far inputs shrank</h2>
           <p className="muted">Characters in the failing input, when found and after minimising.</p>
-          <ul className="shrink">
+          <ul className="shrinkage">
             {shrunk.map((item) => (
               <li key={item.name} title={`${item.name}: ${item.from} to ${item.to} characters`} tabIndex={0}>
                 <span className="bars-label">{item.name}</span>

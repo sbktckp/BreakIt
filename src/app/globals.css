@@ -965,9 +965,9 @@ mark { background: var(--saffron); color: var(--navy); border-radius: 3px; paddi
 .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px; align-items: start; margin-top: 16px; }
 .charts .card { margin: 0; min-width: 0; }
 .charts .card:nth-child(3) { grid-column: 1 / -1; }
-.bars, .shrink { list-style: none; padding: 0; margin: 12px 0 0; }
-.bars li, .shrink li { display: grid; grid-template-columns: minmax(0, 38%) 1fr auto; align-items: center; gap: 10px; padding: 5px 4px; border-radius: 6px; font-size: 13px; }
-.bars li:hover, .shrink li:hover, .bars li:focus-visible, .shrink li:focus-visible { background: rgb(255 255 255 / 6%); }
+.bars, .shrinkage { list-style: none; padding: 0; margin: 12px 0 0; }
+.bars li, .shrinkage li { display: grid; grid-template-columns: minmax(0, 38%) 1fr auto; align-items: center; gap: 10px; padding: 5px 4px; border-radius: 6px; font-size: 13px; }
+.bars li:hover, .shrinkage li:hover, .bars li:focus-visible, .shrinkage li:focus-visible { background: rgb(255 255 255 / 6%); }
 .bars-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bars-track { position: relative; height: 10px; background: rgb(255 255 255 / 7%); border-radius: 4px; }
 .bars-track i { position: absolute; inset: 0 auto 0 0; border-radius: 0 4px 4px 0; background: #f7931e; animation: grow 0.8s ease-out; }

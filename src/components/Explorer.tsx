@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import type { Report } from "@/engine/types";
-import { Counterexamples } from "./Counterexamples";
 import { Insights } from "./Insights";
+import { CaseFiles } from "./landing/CaseFiles";
 import { KillMatrix } from "./KillMatrix";
 import { Overview } from "./Overview";
 import { Strength } from "./Strength";
@@ -38,7 +38,7 @@ export function Explorer({ records }: { records: DemoRecord[] }) {
       <Strength key={record.id} report={record.report} />
       <Insights key={`i-${record.id}`} report={record.report} />
       <KillMatrix report={record.report} />
-      <Counterexamples report={record.report} />
+      <CaseFiles key={`cases-${record.id}`} report={record.report} />
     </>
   );
 }

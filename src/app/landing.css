@@ -1,6 +1,6 @@
 /* Landing page only. */
-/* The hero stops short of the screen so the whole stats card fits under it. */
-.hero-dark { min-height: min(100svh - 72px, 860px); }
+/* The hero fills the first screen in blue; the stats start below it. */
+.hero-dark { min-height: 100svh; }
 .hero { padding-block: 104px 80px; }
 
 .crack { position: relative; display: inline-block; white-space: nowrap; padding-bottom: 0.14em; margin-bottom: -0.14em; }
@@ -33,14 +33,14 @@
 .meters .strong span { background: linear-gradient(90deg, #f2620f, #ffb534); }
 .meters .strong dd { color: #ffb534; }
 
-.stats { position: relative; z-index: 5; width: min(1080px, 100% - 32px); margin: -52px auto 40px; padding: 14px 20px; background: #fff; border: 1px solid rgb(15 45 70 / 10%); border-radius: 24px; box-shadow: 0 24px 60px rgb(15 45 70 / 14%); }
+.stats { position: relative; z-index: 5; width: min(1080px, 100% - 32px); margin: 40px auto; padding: 14px 20px; background: #fff; border: 1px solid rgb(15 45 70 / 10%); border-radius: 24px; box-shadow: 0 24px 60px rgb(15 45 70 / 14%); }
 .stats li + li { border-left: 1px solid rgb(15 45 70 / 10%); }
 .stats li { padding-inline: 10px; }
 .stats li:nth-child(2) b { color: #e5720c; }
 .stats b { font-size: 32px; line-height: 1.2; }
 .stats span { display: block; max-width: 28ch; margin-inline: auto; line-height: 1.4; }
 
-/* Laptop screens: tighten the hero so it and the stats share one view. */
+/* Laptop screens: tighten the hero so all of it fits in one view. */
 @media (max-height: 800px) and (min-width: 861px) {
   .hero { padding-block: 92px 68px; }
   .hero h1 { font-size: clamp(40px, 9.6vh, 72px); margin-bottom: 16px; }
@@ -62,4 +62,61 @@
 
 @media (prefers-reduced-motion: reduce) {
   .crack > span:first-child { animation: none; translate: 0.035em -0.006em; }
+}
+
+/* Case files: the counterexamples, one at a time. */
+.cases { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; scroll-margin-top: 100px; }
+.case-list { display: grid; gap: 8px; }
+.case-list button { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; text-align: left; padding: 12px 14px; background: transparent; border: 1px solid var(--line); border-radius: 14px; color: var(--ivory); font-family: var(--font-montserrat), sans-serif; cursor: pointer; transition: border-color 0.2s, translate 0.2s; }
+.case-list button:hover { border-color: var(--saffron); translate: 3px 0; }
+.case-list button[aria-pressed="true"] { border-color: transparent; }
+.case-marker { position: absolute; inset: -1px; z-index: -1; border-radius: 14px; background: linear-gradient(100deg, rgb(247 147 30 / 22%), rgb(247 147 30 / 4%)); border: 1px solid var(--saffron); }
+.case-list small { grid-column: 1 / -1; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone); }
+.case-list b { font-size: 14px; line-height: 1.3; }
+.case-list .badge { margin: 0; }
+
+.case-file { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 22px; box-shadow: 0 30px 60px rgb(0 0 0 / 30%); }
+.case-file header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
+.case-file h3 { margin: 0 0 6px; font-size: 24px; }
+.case-file header p { margin: 0; color: rgb(255 255 255 / 75%); }
+.stamp { flex: none; font: 800 18px var(--font-geist), sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #ff7d92; border: 3px double currentColor; border-radius: 8px; padding: 4px 12px; }
+.stamp.slow { color: var(--saffron); }
+
+.terminal { background: #081a2a; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.terminal-bar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--line); font: 12px Consolas, monospace; color: var(--stone); }
+.terminal-bar i { width: 9px; height: 9px; border-radius: 50%; background: #e4495f; }
+.terminal-bar i:nth-child(2) { background: var(--saffron); }
+.terminal-bar i:nth-child(3) { background: #3ecf8e; }
+.terminal-bar span { margin-left: 8px; margin-right: auto; }
+.terminal pre { border: 0; border-radius: 0; margin: 0; max-height: 96px; background: none; font-size: 15px; }
+
+.face-off { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); gap: 10px; margin-top: 14px; }
+.face-off > svg { width: 24px; height: 100%; min-height: 96px; fill: none; stroke: var(--saffron); stroke-width: 2.5; }
+.face-off > svg path { vector-effect: non-scaling-stroke; }
+.face-off .side { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; border-radius: 14px; padding: 14px 16px; }
+.face-off .side > span { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; }
+.face-off output { font: 700 28px/1.2 Consolas, monospace; overflow-wrap: anywhere; }
+.side.right { background: rgb(62 207 142 / 12%); border: 1px solid rgb(62 207 142 / 40%); color: #8ff0c4; }
+.side.wrong { background: rgb(228 73 95 / 14%); border: 1px solid rgb(228 73 95 / 50%); color: #ffb3c0; }
+.side.wrong.slow { background: rgb(247 147 30 / 12%); border-color: rgb(247 147 30 / 50%); color: #ffd98a; }
+.side.slow output { font-size: 17px; }
+.timeout { position: absolute; inset: auto 0 0; height: 4px; transform-origin: left; background: var(--saffron); }
+
+.case-file footer { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 8px; font-size: 13px; color: var(--stone); }
+.case-file footer p { display: flex; align-items: center; gap: 8px; margin: 0; }
+.case-file footer svg { flex: none; color: var(--saffron); }
+.case-file footer b { color: #fff; }
+.shrink { flex: 1; max-width: 200px; margin-left: auto; height: 6px; border-radius: 6px; background: rgb(255 255 255 / 12%); }
+.shrink i { display: block; height: 100%; border-radius: 6px; background: var(--saffron); }
+
+@media (max-width: 860px) {
+  .cases { grid-template-columns: minmax(0, 1fr); }
+  .case-list { grid-auto-flow: column; grid-auto-columns: minmax(170px, 1fr); overflow-x: auto; padding-bottom: 4px; }
+  .case-list button:hover { translate: none; }
+}
+@media (max-width: 520px) {
+  .face-off { grid-template-columns: minmax(0, 1fr); }
+  .face-off > svg { display: none; }
+  .case-file header { flex-direction: column; }
+  .shrink { display: none; }
 }
