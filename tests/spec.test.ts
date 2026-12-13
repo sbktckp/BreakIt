@@ -33,3 +33,39 @@ describe("input format", () => {
     expect(row.counterexample?.input).toBe("1\n-1\n");
   });
 });
+
+describe("deep search and reliability", () => {
+  const read = "#include <bits/stdc++.h>\nusing namespace std;\nint main(){long long n;cin>>n;";
+
+  it("finds a bug that no targeted group is aimed at", async () => {
+    // Wrong only for a few specific values in the middle of the range.
+    const report = await runJob({
+      problemId: "custom",
+      format: "int n 1 60",
+      reference: `${read}cout<<n<<endl;}`,
+      code: `${read}cout<<(n%13==11?0:n)<<endl;}`,
+    });
+    const row = report.rows.find((r) => r.name === YOURS)!;
+    expect(row.killedBy.length).toBeGreaterThan(0);
+    expect(row.counterexample?.got).toBe("0");
+  });
+
+  it("says how much it searched when a solution survives", async () => {
+    const same = `${read}cout<<n<<endl;}`;
+    const report = await runJob({ problemId: "custom", format: "int n 1 60", reference: same, code: same });
+    expect(report.survivors).toEqual([YOURS]);
+    expect(report.searched).toBeGreaterThan(100);
+    expect(report.columns.at(-1)).toBe("Deep search");
+  });
+
+  it("does not trust an intended solution whose answer changes between runs", async () => {
+    await expect(
+      runJob({
+        problemId: "custom",
+        format: "int n 1 60",
+        reference: `${read}cout<<chrono::high_resolution_clock::now().time_since_epoch().count()<<endl;}`,
+        code: `${read}cout<<n<<endl;}`,
+      }),
+    ).rejects.toThrow(/intended solution failed/);
+  });
+});

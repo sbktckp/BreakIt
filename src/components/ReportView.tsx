@@ -2,18 +2,14 @@ import { YOURS } from "@/engine/types";
 import type { Report } from "@/engine/types";
 import { anchor, Counterexamples } from "./Counterexamples";
 import { DownloadTests } from "./DownloadTests";
+import { Insights } from "./Insights";
 import { KillMatrix } from "./KillMatrix";
+import { Overview } from "./Overview";
 import { Strength } from "./Strength";
 
 export function ReportView({ report, title }: { report: Report; title: string }) {
   const mine = report.rows.find((r) => r.name === YOURS);
   const modelled = report.rows.filter((r) => r.name !== YOURS && !r.compileError);
-  const stats = [
-    ["Tests run", report.testCount],
-    ["Solutions compared", report.rows.length],
-    ["Broken", report.rows.filter((r) => r.killedBy.length).length],
-    ["Counterexamples", report.rows.filter((r) => r.counterexample).length],
-  ];
   return (
     <>
       {report.rows
@@ -30,7 +26,7 @@ export function ReportView({ report, title }: { report: Report; title: string })
           <p>
             {mine.killedBy.length
               ? `Broken by: ${mine.killedBy.join(", ")}.`
-              : `${report.testCount} tests matched the intended solution. This is evidence, not a proof of correctness.`}
+              : `${report.testCount} targeted tests${report.searched ? ` and ${report.searched.toLocaleString("en")} random inputs` : ""} matched the intended solution. This is evidence, not a proof of correctness.`}
           </p>
           {mine.counterexample && <a href={`#${anchor(report, YOURS)}`}>See the failing input</a>}
         </section>
@@ -38,23 +34,37 @@ export function ReportView({ report, title }: { report: Report; title: string })
       {report.referenceFailures.length > 0 && (
         <section className="card verdict-card failed">
           <h2>The intended solution failed on some inputs</h2>
+          {report.referenceFailures.some((f) => f.unstable) && (
+            <p>It gave different answers to the same input. Look for uninitialised variables or randomness.</p>
+          )}
           {report.referenceFailures.map((f, i) => (
             <pre key={i}>{`${f.strategy}: ${f.status}\n${f.input}`}</pre>
           ))}
         </section>
       )}
-      <dl className="summary">
-        {stats.map(([label, value]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
-      {modelled.length > 0 && <Strength report={report} />}
-      <KillMatrix report={report} />
-      <Counterexamples report={report} />
-      <DownloadTests report={report} title={title} />
+      <nav className="report-nav" aria-label="Report sections">
+        <a href="#overview">Overview</a>
+        <a href="#charts">Charts</a>
+        <a href="#matrix">Kill matrix</a>
+        {report.rows.some((r) => r.counterexample) && <a href="#failures">Failures</a>}
+        <a href="#export">Export</a>
+      </nav>
+      <div id="overview">
+        <Overview report={report} />
+        {modelled.length > 0 && <Strength report={report} />}
+      </div>
+      <div id="charts">
+        <Insights report={report} />
+      </div>
+      <div id="matrix">
+        <KillMatrix report={report} />
+      </div>
+      <div id="failures">
+        <Counterexamples report={report} />
+      </div>
+      <div id="export">
+        <DownloadTests report={report} title={title} />
+      </div>
     </>
   );
 }

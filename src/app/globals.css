@@ -933,3 +933,48 @@ mark { background: var(--saffron); color: var(--navy); border-radius: 3px; paddi
 .matrix .tally { text-align: center; font-size: 12px; color: var(--stone); white-space: nowrap; padding: 4px 8px; }
 .matrix .tally.survived { color: #ffb3c0; font-weight: 700; }
 .matrix tfoot th, .matrix tfoot td { border-top: 1px solid var(--line); padding-top: 8px; }
+
+/* Deeper workspace palette: the same navy, saffron and teal as the hero. */
+.dark { --navy: #081a2a; --panel: #10283f; --line: #224665; }
+.dark { background: radial-gradient(60rem 36rem at 0% 0%, rgb(247 147 30 / 10%), transparent 70%), radial-gradient(64rem 40rem at 100% 8%, rgb(46 190 205 / 13%), transparent 70%), var(--navy); }
+.dark .card { background: linear-gradient(180deg, #123250, #0e253b); border-color: rgb(120 190 220 / 16%); border-radius: 18px; box-shadow: 0 18px 40px rgb(0 0 0 / 22%); }
+.dark .card h2::before { content: ""; display: inline-block; width: 4px; height: 0.85em; margin-right: 10px; border-radius: 4px; background: linear-gradient(#ffb534, #f2620f); vertical-align: -0.05em; }
+.dark .card.verdict-card.failed { border-color: #e4495f; background: linear-gradient(120deg, rgb(228 73 95 / 22%), #0e253b 60%); }
+.dark .card.verdict-card.passed { border-color: #3ecf8e; background: linear-gradient(120deg, rgb(62 207 142 / 20%), #0e253b 60%); }
+.dark .workspace-title { background: linear-gradient(90deg, #fff 40%, #ffb534); background-clip: text; color: transparent; width: fit-content; }
+.dark .tabs button[aria-pressed="true"] { background: linear-gradient(90deg, #f7931e, #f2620f); border-color: transparent; color: #fff; }
+.dark .bar span { background: linear-gradient(90deg, #f2620f, #ffb534); }
+.matrix th:first-child { background: #11304b; }
+
+/* Report overview and charts */
+.report-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.report-nav a { color: var(--ivory); text-decoration: none; font-size: 13px; font-weight: 600; border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; }
+.report-nav a:hover, .report-nav a:focus-visible { border-color: var(--saffron); color: var(--saffron); }
+#overview, #charts, #matrix, #failures, #export { scroll-margin-top: 90px; }
+.overview { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.ring { margin: 0; width: 160px; flex: none; }
+.ring svg { width: 100%; display: block; }
+.ring-track { fill: none; stroke: rgb(255 255 255 / 9%); stroke-width: 12; }
+.ring-value { fill: none; stroke: #f7931e; stroke-width: 12; stroke-linecap: round; animation: sweep 0.9s ease-out; }
+@keyframes sweep { from { stroke-dasharray: 0 327; } }
+.ring-number { fill: #fff; font: 800 26px var(--font-geist), sans-serif; text-anchor: middle; }
+.ring-label { fill: var(--stone); font-size: 11px; text-anchor: middle; }
+.overview .summary { flex: 1; min-width: min(100%, 280px); margin: 0; }
+.overview .summary div { background: rgb(255 255 255 / 4%); }
+.summary span { font-size: 11px; color: #8ba3b8; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px; align-items: start; margin-top: 16px; }
+.charts .card { margin: 0; min-width: 0; }
+.charts .card:nth-child(3) { grid-column: 1 / -1; }
+.bars, .shrinkage { list-style: none; padding: 0; margin: 12px 0 0; }
+.bars li, .shrinkage li { display: grid; grid-template-columns: minmax(0, 38%) 1fr auto; align-items: center; gap: 10px; padding: 5px 4px; border-radius: 6px; font-size: 13px; }
+.bars li:hover, .shrinkage li:hover, .bars li:focus-visible, .shrinkage li:focus-visible { background: rgb(255 255 255 / 6%); }
+.bars-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bars-track { position: relative; height: 10px; background: rgb(255 255 255 / 7%); border-radius: 4px; }
+.bars-track i { position: absolute; inset: 0 auto 0 0; border-radius: 0 4px 4px 0; background: #f7931e; animation: grow 0.8s ease-out; }
+.bars-track i.over { background: repeating-linear-gradient(45deg, #e4495f 0 6px, #b4364f 6px 12px); }
+.bars-track i.muted-bar { background: #3d6585; }
+.bars-value { min-width: 72px; text-align: right; color: var(--stone); font-variant-numeric: tabular-nums; font-size: 12px; white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-value, .bars-track i { animation: none; }
+}
