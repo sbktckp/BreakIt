@@ -1,6 +1,13 @@
 {
   "name": "breakit",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "Adversarial test design for competitive programming problem setters",
+  "homepage": "https://breakit.examlytics.in",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sbktckp/BreakIt.git"
+  },
+  "bugs": "https://github.com/sbktckp/BreakIt/issues",
   "private": true,
   "engines": {
     "node": ">=22"

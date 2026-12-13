@@ -1,0 +1,4 @@
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/sbktckp/BreakIt/security/advisories/new
+    about: Report it privately, not as a public issue.

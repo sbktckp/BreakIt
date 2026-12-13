@@ -2,8 +2,21 @@
 
 <p align="center">
   <b>We test your tests, before contestants do.</b><br>
-  <a href="https://breakit.examlytics.in">breakit.examlytics.in</a> ·
   HOLOCRON 2026, Problem Statement 4
+</p>
+
+<p align="center">
+  <a href="https://breakit.examlytics.in"><img src="https://img.shields.io/badge/live_demo-breakit.examlytics.in-f7931e?style=for-the-badge" alt="Live demo"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/sbktckp/BreakIt/actions/workflows/ci.yml"><img src="https://github.com/sbktckp/BreakIt/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2e7d8f" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/node-22%2B-0f2d46" alt="Node 22+">
+</p>
+
+<p align="center">
+  <a href="https://breakit.examlytics.in"><img src="docs/screenshot.png" alt="The BreakIt home page" width="820"></a>
 </p>
 
 BreakIt is a tool for competitive programming **problem setters**. It finds the
