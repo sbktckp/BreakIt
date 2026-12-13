@@ -1,11 +1,10 @@
 import type { Job } from "@/engine/job";
 import { problems } from "@/engine/problems";
 import { parseFormat } from "@/engine/spec";
-
-const MAX_CODE = 50_000;
+import { MAX_CODE, MAX_TITLE } from "@/lib/limits";
 
 /** Validates an untrusted request body. Throws a message safe to show the user. */
-export function parseRunRequest(body: unknown): { job: Job; useAi: boolean } {
+export function parseRunRequest(body: unknown): { job: Job; useAi: boolean; title?: string } {
   const b = (body ?? {}) as Record<string, unknown>;
   const text = (key: string, max: number) => {
     const value = b[key] ?? "";
@@ -24,5 +23,6 @@ export function parseRunRequest(body: unknown): { job: Job; useAi: boolean } {
   if (!reference) throw new Error("Paste the intended (correct) solution.");
   if (!code && !useAi) throw new Error("Paste the solution you want to test, or turn on AI suggestions.");
   parseFormat(format);
-  return { job: { problemId, code: code || undefined, reference, format }, useAi };
+  const title = text("title", MAX_TITLE) || undefined;
+  return { job: { problemId, code: code || undefined, reference, format }, useAi, title };
 }

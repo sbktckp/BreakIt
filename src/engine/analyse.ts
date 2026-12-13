@@ -2,14 +2,14 @@
 // minimises failures and scores the strength of the test set.
 import { rng } from "./random";
 import { compile, normalise, run, type RunResult } from "./runner";
-import type { Counterexample, Problem, Report, Row, Verdict } from "./types";
+import { SAMPLE_GROUP, type Counterexample, type Problem, type Report, type Row, type Verdict } from "./types";
 
 const TIME_LIMIT = 2000;
 const TESTS_PER_GROUP = 4;
 const SHRINK_BUDGET = 120;
 const PREVIEW = 600;
 const KEEP = 4000;
-export const SAMPLE_GROUP = "Sample only";
+export { SAMPLE_GROUP };
 
 const clip = (text: string) =>
   text.length > PREVIEW ? `${text.slice(0, PREVIEW)} … (${text.length} characters)` : text;
