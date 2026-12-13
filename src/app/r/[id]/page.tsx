@@ -19,11 +19,12 @@ export default async function SharedReport({ params }: PageProps<"/r/[id]">) {
   return (
     <div className="dark">
       <main className="page">
-        <p>
-          <Link href="/">BreakIt</Link> report
+        <p className="crumbs">
+          <Link href="/">BreakIt</Link>
+          <Link href="/app">Open the workspace →</Link>
         </p>
         <h1 className="workspace-title">{found.title}</h1>
-        <ReportView report={found.report as Report} />
+        <ReportView report={found.report as Report} title={found.title} />
       </main>
     </div>
   );

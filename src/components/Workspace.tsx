@@ -1,146 +1,236 @@
 "use client";
 
-import { useState } from "react";
+import { Link2, Link2Off, Play, RotateCcw } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Report } from "@/engine/types";
-import { createClient } from "@/lib/supabase/client";
+import { CUSTOM_TITLE, HOURLY_LIMIT, MAX_TITLE } from "@/lib/limits";
 import { ReportView } from "./ReportView";
-
-const EXAMPLE = {
-  format: "int n 1 100000\narray a n -1000000000 1000000000",
-  reference: `#include <bits/stdc++.h>
-using namespace std;
-int main(){
-  int n; cin>>n; long long best=LLONG_MIN, cur=0, x;
-  for(int i=0;i<n;i++){ cin>>x; cur=max(x,cur+x); best=max(best,cur); }
-  cout<<best<<endl;
-}`,
-  code: `#include <bits/stdc++.h>
-using namespace std;
-int main(){
-  int n; cin>>n; long long best=0, cur=0, x;
-  for(int i=0;i<n;i++){ cin>>x; cur=max(0LL,cur+x); best=max(best,cur); }
-  cout<<best<<endl;
-}`,
-};
-
-export interface PastRun {
-  id: string;
-  title: string;
-  created_at: string;
-}
+import { CodeEditor } from "./workspace/CodeEditor";
+import { examples } from "./workspace/examples";
+import { FormatField } from "./workspace/FormatField";
+import { History, type PastRun } from "./workspace/History";
+import { RunProgress } from "./workspace/RunProgress";
+import { useShare } from "./workspace/useShare";
 
 interface Props {
-  problems: { id: string; title: string; statement: string }[];
+  userId: string;
+  problems: { id: string; title: string; statement: string; constraints: string }[];
   history: PastRun[];
+  used: number;
   ai: boolean;
 }
 
-export function Workspace({ problems, history, ai }: Props) {
-  const [problemId, setProblemId] = useState("custom");
-  const [format, setFormat] = useState("");
-  const [reference, setReference] = useState("");
-  const [code, setCode] = useState("");
-  const [useAi, setUseAi] = useState(false);
+const EMPTY = { problemId: "custom", title: "", format: "", reference: "", code: "", useAi: false };
+type Draft = typeof EMPTY;
+
+/** Drafts stay in this browser only; the server never stores source code. */
+function readDraft(key: string): Draft {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) ?? "{}");
+    const draft = { ...EMPTY };
+    for (const name of Object.keys(EMPTY) as (keyof Draft)[]) {
+      if (typeof saved[name] === typeof EMPTY[name]) Object.assign(draft, { [name]: saved[name] });
+    }
+    return draft;
+  } catch {
+    return EMPTY;
+  }
+}
+
+const noop = () => () => {};
+
+export function Workspace(props: Props) {
+  // localStorage does not exist on the server, so the form mounts in the browser.
+  const mounted = useSyncExternalStore(noop, () => true, () => false);
+  return mounted ? <Form {...props} /> : <div className="card muted">Loading your workspace…</div>;
+}
+
+function ShareBar({ id }: { id: string }) {
+  const { shared, message, update, copy } = useShare(id, false);
+  return (
+    <p className="share-bar">
+      <button type="button" className="button ghost" onClick={shared ? copy : () => update(true)}>
+        <Link2 size={14} /> {shared ? "Copy link" : "Share this report"}
+      </button>
+      {shared && (
+        <button type="button" className="button ghost" onClick={() => update(false)}>
+          <Link2Off size={14} /> Stop sharing
+        </button>
+      )}
+      <span className="muted" role="status">
+        {message}
+      </span>
+    </p>
+  );
+}
+
+function Form({ userId, problems, history, used, ai }: Props) {
+  const router = useRouter();
+  const key = `breakit:draft:${userId}`;
+  const [draft, setDraft] = useState(() => readDraft(key));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [result, setResult] = useState<{ id: string; report: Report; note?: string } | null>(null);
-  const [link, setLink] = useState("");
-  const custom = problemId === "custom";
+  const [result, setResult] = useState<{ id: string; title: string; report: Report; note?: string } | null>(null);
+  const results = useRef<HTMLDivElement>(null);
+  const { problemId, title, format, reference, code, useAi } = draft;
+  const demo = problems.find((p) => p.id === problemId);
+  const custom = !demo;
+  const left = Math.max(0, HOURLY_LIMIT - used);
 
-  function fillExample() {
-    setFormat(EXAMPLE.format);
-    setReference(EXAMPLE.reference);
-    setCode(EXAMPLE.code);
+  const set = (changes: Partial<Draft>) => setDraft((current) => ({ ...current, ...changes }));
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(key, JSON.stringify(draft));
+    } catch {
+      // Storage is full or blocked; the form still works without a saved draft.
+    }
+  }, [key, draft]);
+
+  useEffect(() => {
+    if (result) results.current?.scrollIntoView({ block: "start" });
+  }, [result]);
+
+  function reset() {
+    setResult(null);
+    setError("");
   }
 
   async function run(event: React.FormEvent) {
     event.preventDefault();
+    if (busy) return;
     setBusy(true);
-    setError("");
-    setResult(null);
-    setLink("");
+    reset();
+    const name = demo?.title ?? (title.trim() || CUSTOM_TITLE);
     try {
       const response = await fetch("/api/run", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ problemId, code, reference, format, useAi }),
+        body: JSON.stringify({ problemId: demo?.id ?? "custom", title: demo ? "" : title, code, reference, format, useAi }),
       });
       const data = await response.json().catch(() => ({ error: "The server took too long to answer." }));
       if (data.error) setError(data.error);
-      else setResult(data);
+      else setResult({ ...data, title: name });
     } catch {
       setError("Network error. Check your connection and try again.");
     } finally {
       setBusy(false);
+      router.refresh();
     }
-  }
-
-  async function share(id: string) {
-    const { error } = await createClient().from("runs").update({ shared: true }).eq("id", id);
-    if (error) return setError("Could not create the link.");
-    const url = `${window.location.origin}/r/${id}`;
-    setLink(url);
-    await navigator.clipboard?.writeText(url).catch(() => {});
   }
 
   return (
     <>
-      <form className="card form" onSubmit={run}>
-        <label htmlFor="problem">Problem</label>
-        <select
-          id="problem"
-          value={problemId}
-          onChange={(e) => {
-            setProblemId(e.target.value);
-            setResult(null);
-          }}
-        >
-          <option value="custom">My own problem</option>
-          {problems.map((p) => (
-            <option key={p.id} value={p.id}>
-              Demo: {p.title}
-            </option>
+      <form
+        className="card form"
+        onSubmit={run}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+            e.preventDefault();
+            if (!busy && left) e.currentTarget.requestSubmit();
+          }
+        }}
+      >
+        <div className="tabs tabs-left" role="group" aria-label="Problem">
+          {[{ id: "custom", title: "My own problem" }, ...problems].map((p) => (
+            <button
+              type="button"
+              key={p.id}
+              aria-pressed={p.id === "custom" ? custom : p.id === problemId}
+              onClick={() => {
+                set({ problemId: p.id });
+                reset();
+              }}
+            >
+              {p.id === "custom" ? p.title : `Demo: ${p.title}`}
+            </button>
           ))}
-        </select>
+        </div>
+
         {custom ? (
           <>
-            <button type="button" className="link" onClick={fillExample}>
-              Fill in an example
-            </button>
-            <label htmlFor="format">Input format, one value per line</label>
-            <textarea
-              id="format"
-              rows={3}
-              value={format}
-              onChange={(e) => setFormat(e.target.value)}
-              placeholder={"int n 1 100000\narray a n -1000000000 1000000000"}
-              spellCheck={false}
-              required
+            <div className="examples">
+              <span className="muted">Start from an example:</span>
+              {examples.map((example) => (
+                <button
+                  type="button"
+                  key={example.name}
+                  onClick={() => {
+                    if ((reference || code) && !window.confirm("Replace what you have written with this example?")) return;
+                    set({ title: example.name, format: example.format, reference: example.reference, code: example.code });
+                    reset();
+                  }}
+                >
+                  {example.name}
+                </button>
+              ))}
+            </div>
+            <label htmlFor="title">Name this run (optional)</label>
+            <input
+              id="title"
+              type="text"
+              value={title}
+              maxLength={MAX_TITLE}
+              onChange={(e) => set({ title: e.target.value })}
+              placeholder="Round 12, problem C"
             />
-            <p className="muted">
-              <code>int name lo hi</code> or <code>array name length lo hi</code>. A length or bound can be an earlier int.
-            </p>
-            <label htmlFor="reference">Intended (correct) solution, C++</label>
-            <textarea id="reference" rows={10} value={reference} onChange={(e) => setReference(e.target.value)} spellCheck={false} required />
+            <FormatField value={format} onChange={(value) => set({ format: value })} />
           </>
         ) : (
-          <p>{problems.find((p) => p.id === problemId)?.statement}</p>
+          <div>
+            <p>{demo.statement}</p>
+            <p className="muted">{demo.constraints}</p>
+          </div>
         )}
-        <label htmlFor="code">{custom ? "Solution to test, C++" : "Your solution, C++ (optional)"}</label>
-        <textarea id="code" rows={10} value={code} onChange={(e) => setCode(e.target.value)} spellCheck={false} placeholder="#include <bits/stdc++.h>" />
+
+        <div className={custom ? "editors" : undefined}>
+          {custom && (
+            <CodeEditor
+              id="reference"
+              label="Intended (correct) solution, C++"
+              value={reference}
+              onChange={(value) => set({ reference: value })}
+              placeholder="#include <bits/stdc++.h>"
+              required
+            />
+          )}
+          <CodeEditor
+            id="code"
+            label={custom ? "Solution to test, C++" : "Your solution, C++ (optional)"}
+            value={code}
+            onChange={(value) => set({ code: value })}
+            placeholder="#include <bits/stdc++.h>"
+          />
+        </div>
+
         {custom && ai && (
           <label className="check">
-            <input type="checkbox" checked={useAi} onChange={(e) => setUseAi(e.target.checked)} /> Also try AI-suggested wrong solutions
+            <input type="checkbox" checked={useAi} onChange={(e) => set({ useAi: e.target.checked })} /> Also try AI-suggested wrong
+            solutions (sends your format and intended solution to Google Gemini)
           </label>
         )}
-        <button type="submit" className="button" disabled={busy}>
-          {busy ? "Running in a sandbox…" : "Break it"}
-        </button>
-        {busy && (
-          <p className="muted" role="status">
-            Starting a clean machine, compiling and testing. This takes about a minute.
-          </p>
-        )}
+
+        <div className="run-bar">
+          <button type="submit" className="button" disabled={busy || !left}>
+            <Play size={15} /> {busy ? "Running…" : "Break it"}
+          </button>
+          <span className="muted">
+            {left ? `Ctrl + Enter · ${left} of ${HOURLY_LIMIT} runs left this hour` : "You have used every run for this hour."}
+          </span>
+          <button
+            type="button"
+            className="link clear"
+            onClick={() => {
+              if (!window.confirm("Clear the form? Your saved draft will be removed.")) return;
+              setDraft(EMPTY);
+              reset();
+            }}
+          >
+            <RotateCcw size={13} /> Clear
+          </button>
+        </div>
+        <p className="muted fine">Your draft is saved in this browser only.</p>
         {error && (
           <p role="alert" className="error-dark">
             {error}
@@ -148,32 +238,17 @@ export function Workspace({ problems, history, ai }: Props) {
         )}
       </form>
 
+      {busy && <RunProgress />}
+
       {result && (
-        <>
+        <div ref={results} className="results">
           {result.note && <p className="muted">{result.note}</p>}
-          <p>
-            <button type="button" className="button ghost" onClick={() => share(result.id)}>
-              Share this report
-            </button>{" "}
-            {link && <a href={link}>{link}</a>}
-          </p>
-          <ReportView report={result.report} />
-        </>
+          <ShareBar key={result.id} id={result.id} />
+          <ReportView report={result.report} title={result.title} />
+        </div>
       )}
 
-      {history.length > 0 && (
-        <section className="card">
-          <h2>Your recent reports</h2>
-          <ul className="history">
-            {history.map((h) => (
-              <li key={h.id}>
-                <a href={`/r/${h.id}`}>{h.title}</a>
-                <span className="muted">{h.created_at.slice(0, 16).replace("T", " ")} UTC</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <History runs={history} />
     </>
   );
 }
