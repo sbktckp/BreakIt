@@ -99,7 +99,6 @@ export function Hero({ title, report }: { title: string; report: Report }) {
         my.set((e.clientY - box.top) / box.height - 0.5);
       }}
     >
-      <div aria-hidden className="glow glow-a" />
       <div aria-hidden className="glow glow-b" />
       <div aria-hidden className="grid-lines" />
       <div className="wrap hero">
