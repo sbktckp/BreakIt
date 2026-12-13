@@ -29,6 +29,9 @@ export function Counterexamples({ report }: { report: Report }) {
               {row.name} <span className={`badge ${example.verdict}`}>{example.verdict}</span>
             </h2>
             <p>{row.misconception}</p>
+            {row.unstable && (
+              <p className="error-dark">Its output changed between runs, which usually means undefined behaviour.</p>
+            )}
             <p className="muted">
               Found by “{example.strategy}”, which targets: {example.why}.
               {shrunk && ` Shrunk from ${example.originalSize} to ${example.size} characters.`}

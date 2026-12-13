@@ -54,7 +54,7 @@ export function KillMatrix({ report }: { report: Report }) {
                   );
                 })}
                 <td className={`tally ${row.killedBy.length || row.compileError ? "" : "survived"}`}>
-                  {row.compileError ? "–" : row.killedBy.length ? `${row.killedBy.length} of ${report.columns.length}` : "None"}
+                  {row.compileError ? "–" : row.killedBy.length ? `${row.killedBy.length} of ${Object.keys(row.cells).length}` : "None"}
                 </td>
               </tr>
             ))}

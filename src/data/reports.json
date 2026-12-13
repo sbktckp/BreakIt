@@ -30,6 +30,7 @@
             "Single element",
             "All negative"
           ],
+          "slowestMs": 171,
           "counterexample": {
             "strategy": "Random small",
             "why": "General logic errors",
@@ -57,16 +58,17 @@
             "Extreme values",
             "Max size"
           ],
+          "slowestMs": 169,
           "counterexample": {
             "strategy": "Extreme values",
             "why": "32-bit integer overflow",
             "verdict": "WA",
-            "input": "3\n249999984 999999997 999999996\n",
-            "expected": "2249999977",
-            "got": "1249999981",
+            "input": "3\n249999959 999999997 999999996\n",
+            "expected": "2249999952",
+            "got": "1249999956",
             "originalSize": 43,
             "size": 32,
-            "runs": 120
+            "runs": 300
           }
         },
         {
@@ -83,6 +85,7 @@
           "killedBy": [
             "Max size"
           ],
+          "slowestMs": 2014,
           "counterexample": {
             "strategy": "Max size",
             "why": "Too-slow (quadratic) approaches",
@@ -108,6 +111,7 @@
             "Random small",
             "Max size"
           ],
+          "slowestMs": 172,
           "counterexample": {
             "strategy": "Sample only",
             "why": "What a setter usually starts with",
@@ -122,7 +126,128 @@
         }
       ],
       "referenceFailures": [],
+      "groups": [
+        {
+          "name": "Sample only",
+          "why": "What a setter usually starts with",
+          "tests": 1
+        },
+        {
+          "name": "Random small",
+          "why": "General logic errors",
+          "tests": 4
+        },
+        {
+          "name": "Single element",
+          "why": "Loops that skip the first or last item",
+          "tests": 4
+        },
+        {
+          "name": "All negative",
+          "why": "Assuming the answer is never below zero",
+          "tests": 4
+        },
+        {
+          "name": "Extreme values",
+          "why": "32-bit integer overflow",
+          "tests": 4
+        },
+        {
+          "name": "Max size",
+          "why": "Too-slow (quadratic) approaches",
+          "tests": 1
+        }
+      ],
+      "searched": 0,
+      "timeLimitMs": 2000,
       "testCount": 18,
+      "tests": [
+        {
+          "group": "Sample only",
+          "input": "9\n-2 1 -3 4 -1 2 1 -5 4\n",
+          "expected": "6"
+        },
+        {
+          "group": "Random small",
+          "input": "6\n-10 1 10 10 -5 2\n",
+          "expected": "21"
+        },
+        {
+          "group": "Random small",
+          "input": "6\n-2 10 -1 0 -8 -2\n",
+          "expected": "10"
+        },
+        {
+          "group": "Random small",
+          "input": "2\n-7 0\n",
+          "expected": "0"
+        },
+        {
+          "group": "Random small",
+          "input": "1\n-2\n",
+          "expected": "-2"
+        },
+        {
+          "group": "Single element",
+          "input": "1\n534216052\n",
+          "expected": "534216052"
+        },
+        {
+          "group": "Single element",
+          "input": "1\n-428276653\n",
+          "expected": "-428276653"
+        },
+        {
+          "group": "Single element",
+          "input": "1\n-618252843\n",
+          "expected": "-618252843"
+        },
+        {
+          "group": "Single element",
+          "input": "1\n-914540580\n",
+          "expected": "-914540580"
+        },
+        {
+          "group": "All negative",
+          "input": "4\n-409617507 -201315785 -705130130 -794530214\n",
+          "expected": "-201315785"
+        },
+        {
+          "group": "All negative",
+          "input": "6\n-453917639 -241557160 -807185969 -279052269 -545863984 -229586176\n",
+          "expected": "-229586176"
+        },
+        {
+          "group": "All negative",
+          "input": "8\n-760666677 -242998706 -846729059 -676668381 -586803025 -750787342 -847911729 -273895172\n",
+          "expected": "-242998706"
+        },
+        {
+          "group": "All negative",
+          "input": "5\n-872789128 -735342377 -951276536 -377779960 -134227935\n",
+          "expected": "-134227935"
+        },
+        {
+          "group": "Extreme values",
+          "input": "4\n1000000000 999999999 999999997 999999996\n",
+          "expected": "3999999992"
+        },
+        {
+          "group": "Extreme values",
+          "input": "7\n1000000000 1000000000 999999999 1000000000 1000000000 1000000000 999999995\n",
+          "expected": "6999999994"
+        },
+        {
+          "group": "Extreme values",
+          "input": "3\n1000000000 999999996 1000000000\n",
+          "expected": "2999999996"
+        },
+        {
+          "group": "Extreme values",
+          "input": "6\n1000000000 999999999 999999995 999999999 1000000000 999999995\n",
+          "expected": "5999999988"
+        }
+      ],
       "score": {
         "total": 4,
         "sampleOnly": 1,
@@ -161,6 +286,7 @@
             "Random small",
             "Greedy trap"
           ],
+          "slowestMs": 29,
           "counterexample": {
             "strategy": "Random small",
             "why": "General logic errors",
@@ -188,6 +314,7 @@
             "Random small",
             "Unreachable"
           ],
+          "slowestMs": 30,
           "counterexample": {
             "strategy": "Random small",
             "why": "General logic errors",
@@ -214,6 +341,7 @@
           "killedBy": [
             "Max size"
           ],
+          "slowestMs": 2014,
           "counterexample": {
             "strategy": "Max size",
             "why": "Exponential recursion",
@@ -225,7 +353,133 @@
         }
       ],
       "referenceFailures": [],
+      "groups": [
+        {
+          "name": "Sample only",
+          "why": "What a setter usually starts with",
+          "tests": 1
+        },
+        {
+          "name": "Random small",
+          "why": "General logic errors",
+          "tests": 4
+        },
+        {
+          "name": "Greedy trap",
+          "why": "Assuming the largest coin is always right",
+          "tests": 4
+        },
+        {
+          "name": "Unreachable",
+          "why": "Forgetting to print -1",
+          "tests": 4
+        },
+        {
+          "name": "Zero amount",
+          "why": "Boundary condition",
+          "tests": 4
+        },
+        {
+          "name": "Max size",
+          "why": "Exponential recursion",
+          "tests": 1
+        }
+      ],
+      "searched": 0,
+      "timeLimitMs": 2000,
       "testCount": 18,
+      "tests": [
+        {
+          "group": "Sample only",
+          "input": "3 11\n1 2 5\n",
+          "expected": "3"
+        },
+        {
+          "group": "Random small",
+          "input": "3 30\n1 7 12\n",
+          "expected": "6"
+        },
+        {
+          "group": "Random small",
+          "input": "2 13\n8 9\n",
+          "expected": "-1"
+        },
+        {
+          "group": "Random small",
+          "input": "4 8\n6 6 2 5\n",
+          "expected": "2"
+        },
+        {
+          "group": "Random small",
+          "input": "1 3\n6\n",
+          "expected": "-1"
+        },
+        {
+          "group": "Greedy trap",
+          "input": "3 10\n1 5 6\n",
+          "expected": "2"
+        },
+        {
+          "group": "Greedy trap",
+          "input": "3 16\n1 8 9\n",
+          "expected": "2"
+        },
+        {
+          "group": "Greedy trap",
+          "input": "3 10\n1 5 6\n",
+          "expected": "2"
+        },
+        {
+          "group": "Greedy trap",
+          "input": "3 8\n1 4 5\n",
+          "expected": "2"
+        },
+        {
+          "group": "Unreachable",
+          "input": "2 25\n2 18\n",
+          "expected": "-1"
+        },
+        {
+          "group": "Unreachable",
+          "input": "2 11\n10 16\n",
+          "expected": "-1"
+        },
+        {
+          "group": "Unreachable",
+          "input": "2 33\n8 20\n",
+          "expected": "-1"
+        },
+        {
+          "group": "Unreachable",
+          "input": "2 21\n4 22\n",
+          "expected": "-1"
+        },
+        {
+          "group": "Zero amount",
+          "input": "3 0\n7 9 3\n",
+          "expected": "0"
+        },
+        {
+          "group": "Zero amount",
+          "input": "3 0\n7 2 3\n",
+          "expected": "0"
+        },
+        {
+          "group": "Zero amount",
+          "input": "3 0\n4 3 2\n",
+          "expected": "0"
+        },
+        {
+          "group": "Zero amount",
+          "input": "3 0\n7 6 2\n",
+          "expected": "0"
+        },
+        {
+          "group": "Max size",
+          "input": "20 10000\n1 14 4 32 44 13 50 37 21 16 35 48 47 35 47 42 47 7 3 44\n",
+          "expected": "200"
+        }
+      ],
       "score": {
         "total": 3,
         "sampleOnly": 0,
@@ -264,6 +518,7 @@
             "Long early interval",
             "Max size"
           ],
+          "slowestMs": 164,
           "counterexample": {
             "strategy": "Long early interval",
             "why": "Sorting by start time",
@@ -291,6 +546,7 @@
             "Random small",
             "Max size"
           ],
+          "slowestMs": 161,
           "counterexample": {
             "strategy": "Random small",
             "why": "General logic errors",
@@ -320,6 +576,7 @@
             "Touching ends",
             "Max size"
           ],
+          "slowestMs": 156,
           "counterexample": {
             "strategy": "Sample only",
             "why": "What a setter usually starts with",
@@ -334,7 +591,128 @@
         }
       ],
       "referenceFailures": [],
+      "groups": [
+        {
+          "name": "Sample only",
+          "why": "What a setter usually starts with",
+          "tests": 1
+        },
+        {
+          "name": "Random small",
+          "why": "General logic errors",
+          "tests": 4
+        },
+        {
+          "name": "Long early interval",
+          "why": "Sorting by start time",
+          "tests": 4
+        },
+        {
+          "name": "Touching ends",
+          "why": "Using > where >= is needed",
+          "tests": 4
+        },
+        {
+          "name": "Single interval",
+          "why": "Boundary condition",
+          "tests": 4
+        },
+        {
+          "name": "Max size",
+          "why": "Quadratic approaches",
+          "tests": 1
+        }
+      ],
+      "searched": 0,
+      "timeLimitMs": 2000,
       "testCount": 18,
+      "tests": [
+        {
+          "group": "Sample only",
+          "input": "3\n1 3\n2 4\n3 5\n",
+          "expected": "2"
+        },
+        {
+          "group": "Random small",
+          "input": "5\n0 5\n15 23\n4 9\n11 15\n15 19\n",
+          "expected": "3"
+        },
+        {
+          "group": "Random small",
+          "input": "4\n2 6\n3 5\n7 8\n6 13\n",
+          "expected": "2"
+        },
+        {
+          "group": "Random small",
+          "input": "3\n3 4\n6 11\n12 15\n",
+          "expected": "3"
+        },
+        {
+          "group": "Random small",
+          "input": "3\n10 15\n12 14\n11 15\n",
+          "expected": "1"
+        },
+        {
+          "group": "Long early interval",
+          "input": "6\n0 100\n1 5\n11 15\n21 25\n31 35\n41 45\n",
+          "expected": "5"
+        },
+        {
+          "group": "Long early interval",
+          "input": "6\n0 100\n1 5\n11 15\n21 25\n31 35\n41 45\n",
+          "expected": "5"
+        },
+        {
+          "group": "Long early interval",
+          "input": "3\n0 100\n1 5\n11 15\n",
+          "expected": "2"
+        },
+        {
+          "group": "Long early interval",
+          "input": "6\n0 100\n1 5\n11 15\n21 25\n31 35\n41 45\n",
+          "expected": "5"
+        },
+        {
+          "group": "Touching ends",
+          "input": "3\n0 1\n1 2\n2 3\n",
+          "expected": "3"
+        },
+        {
+          "group": "Touching ends",
+          "input": "3\n0 3\n3 6\n6 9\n",
+          "expected": "3"
+        },
+        {
+          "group": "Touching ends",
+          "input": "5\n0 1\n1 2\n2 3\n3 4\n4 5\n",
+          "expected": "5"
+        },
+        {
+          "group": "Touching ends",
+          "input": "2\n0 3\n3 6\n",
+          "expected": "2"
+        },
+        {
+          "group": "Single interval",
+          "input": "1\n26 31\n",
+          "expected": "1"
+        },
+        {
+          "group": "Single interval",
+          "input": "1\n62 149\n",
+          "expected": "1"
+        },
+        {
+          "group": "Single interval",
+          "input": "1\n24 123\n",
+          "expected": "1"
+        },
+        {
+          "group": "Single interval",
+          "input": "1\n72 113\n",
+          "expected": "1"
+        }
+      ],
       "score": {
         "total": 3,
         "sampleOnly": 1,

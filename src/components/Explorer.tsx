@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import type { Report } from "@/engine/types";
+import { Insights } from "./Insights";
 import { CaseFiles } from "./landing/CaseFiles";
 import { KillMatrix } from "./KillMatrix";
+import { Overview } from "./Overview";
 import { Strength } from "./Strength";
 
 export interface DemoRecord {
@@ -32,7 +34,9 @@ export function Explorer({ records }: { records: DemoRecord[] }) {
         <p>{record.statement}</p>
         <p className="muted">{record.constraints}</p>
       </section>
+      <Overview key={`o-${record.id}`} report={record.report} />
       <Strength key={record.id} report={record.report} />
+      <Insights key={`i-${record.id}`} report={record.report} />
       <KillMatrix report={record.report} />
       <CaseFiles key={`cases-${record.id}`} report={record.report} />
     </>

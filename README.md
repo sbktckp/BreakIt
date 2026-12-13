@@ -126,9 +126,14 @@ flowchart LR
     t5["Max size"] --> m5["Too slow"]
 ```
 
-For your own problem, BreakIt builds eight groups from the input format: random
-small, minimum size, lowest values, highest values, all equal, sorted, reverse
-sorted and max size.
+For your own problem, BreakIt builds thirteen groups from the input format:
+random small, minimum size, lowest values, highest values, all equal, sorted,
+reverse sorted, two values, around zero, mixed extremes, alternating signs,
+medium random and max size.
+
+If a solution survives all of them, a **deep search** tries up to 800 further
+random inputs against it. The intended solution is run twice on every input, so
+an answer that changes between runs is never used to judge anyone.
 
 ### The kill matrix
 
