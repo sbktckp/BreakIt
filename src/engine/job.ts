@@ -1,7 +1,7 @@
 import { analyse } from "./analyse";
 import { problems } from "./problems";
 import { problemFromFormat } from "./spec";
-import type { Mutant, Problem, Report } from "./types";
+import { YOURS, type Mutant, type Problem, type Report } from "./types";
 
 export interface Job {
   problemId: string;
@@ -14,7 +14,7 @@ export interface Job {
   suggested?: Mutant[];
 }
 
-export const YOURS = "Your solution";
+export { YOURS };
 
 export async function runJob(job: Job): Promise<Report> {
   const mine = job.code ? [{ name: YOURS, misconception: "Submitted by you", code: job.code }] : [];
