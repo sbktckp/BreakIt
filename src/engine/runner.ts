@@ -14,6 +14,7 @@ export interface RunResult {
   status: "OK" | "TLE" | "RE" | "OLE";
   out: string;
   err: string;
+  ms: number;
 }
 export type CompileResult = { ok: true; exe: string } | { ok: false; error: string };
 
@@ -22,6 +23,8 @@ const cache = new Map<string, CompileResult>();
 
 function exec(cmd: string, args: string[], input: string, timeoutMs: number): Promise<RunResult> {
   return new Promise((resolve) => {
+    const started = performance.now();
+    const elapsed = () => Math.round(performance.now() - started);
     const child = spawn(cmd, args, { windowsHide: true });
     let out = "";
     let err = "";
@@ -40,11 +43,11 @@ function exec(cmd: string, args: string[], input: string, timeoutMs: number): Pr
     });
     child.on("error", (error) => {
       clearTimeout(timer);
-      resolve({ status: "RE", out, err: error.message });
+      resolve({ status: "RE", out, err: error.message, ms: elapsed() });
     });
     child.on("close", (code) => {
       clearTimeout(timer);
-      resolve({ status: reason ?? (code === 0 ? "OK" : "RE"), out, err });
+      resolve({ status: reason ?? (code === 0 ? "OK" : "RE"), out, err, ms: elapsed() });
     });
     child.stdin.on("error", () => {}); // the program may exit without reading all input
     child.stdin.end(input);

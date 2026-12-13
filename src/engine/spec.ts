@@ -52,12 +52,17 @@ export function parseFormat(text: string): Field[] {
 
 const resolve = (bound: Bound, values: Values) => (typeof bound === "number" ? bound : (values[bound] as number));
 
-type Shape = "small" | "min" | "low" | "high" | "equal" | "sorted" | "reversed" | "max";
+type Shape = "small" | "min" | "low" | "high" | "equal" | "sorted" | "reversed" | "max" | "two" | "zero" | "ends" | "alternate" | "medium" | "wide";
 
 function generate(fields: Field[], shape: Shape, random: () => number): Values {
   const sizes = new Set(fields.flatMap((f) => (f.kind === "array" && typeof f.length === "string" ? [f.length] : [])));
   const values: Values = {};
+  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+  const end = (lo: number, hi: number) => (random() < 0.5 ? lo : hi);
   const pick = (lo: number, hi: number) => {
+    if (shape === "zero") return clamp(int(random, -1, 1), lo, hi);
+    if (shape === "ends") return end(lo, hi);
+    if (shape === "medium" || shape === "wide") return int(random, lo, hi);
     if (shape === "low") return lo;
     if (shape === "high") return int(random, Math.max(lo, hi - 3), hi);
     if (shape === "max") return int(random, lo, hi);
@@ -71,7 +76,13 @@ function generate(fields: Field[], shape: Shape, random: () => number): Values {
       if (sizes.has(field.name)) {
         const least = Math.max(lo, 0);
         values[field.name] =
-          shape === "max" ? Math.min(hi, MAX_LENGTH) : shape === "min" ? least : int(random, least, Math.max(least, Math.min(hi, 8)));
+          shape === "max"
+            ? Math.min(hi, MAX_LENGTH)
+            : shape === "min"
+              ? least
+              : shape === "medium"
+                ? Math.max(least, Math.min(hi, int(random, 100, 1000)))
+                : int(random, least, Math.max(least, Math.min(hi, 8)));
       } else {
         values[field.name] = shape === "max" ? hi : pick(lo, hi);
       }
@@ -80,6 +91,11 @@ function generate(fields: Field[], shape: Shape, random: () => number): Values {
     const length = Math.max(0, Math.min(resolve(field.length, values), MAX_LENGTH));
     let items = Array.from({ length }, () => pick(lo, hi));
     if (shape === "equal") items = items.map(() => items[0]);
+    if (shape === "two") {
+      const pair = [pick(lo, hi), pick(lo, hi)];
+      items = items.map(() => pair[int(random, 0, 1)]);
+    }
+    if (shape === "alternate") items = items.map((_, i) => (i % 2 ? clamp(int(random, 1, 10), lo, hi) : clamp(-int(random, 1, 10), lo, hi)));
     if (shape === "sorted") items.sort((a, b) => a - b);
     if (shape === "reversed") items.sort((a, b) => b - a);
     values[field.name] = items;
@@ -164,11 +180,20 @@ export function problemFromFormat(format: string, reference: string): Problem<Va
       group("All equal", "Ties and duplicates", "equal"),
       group("Sorted", "Assumptions about order", "sorted"),
       group("Reverse sorted", "Assumptions about order", "reversed"),
+      group("Two values", "Duplicates and tie handling", "two"),
+      group("Around zero", "Off-by-one on sign and zero", "zero"),
+      group("Mixed extremes", "Overflow when large values combine", "ends"),
+      group("Alternating signs", "Greedy choices that reset too early", "alternate"),
+      group("Medium random", "Bugs that need longer inputs", "medium"),
       group("Max size", "Too-slow approaches", "max", true),
     ],
     serialize: (values) =>
       fields.map((f) => (f.kind === "array" ? (values[f.name] as number[]).join(" ") : String(values[f.name]))).join("\n") + "\n",
     validate,
     shrink,
+    fuzz: (random) => {
+      const shapes: Shape[] = ["small", "wide", "wide", "wide", "min", "high", "low", "two", "zero", "ends", "alternate"];
+      return generate(fields, shapes[int(random, 0, shapes.length - 1)], random);
+    },
   };
 }
