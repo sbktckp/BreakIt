@@ -105,7 +105,7 @@ export function Hero({ title, report }: { title: string; report: Report }) {
       <div className="wrap hero">
         <div>
           <motion.a className="by-group" href="https://examlytics.in/group" {...rise(0)}>
-            by Examlytics Group of Companies
+            An open-source project by Examlytics Group of Companies
           </motion.a>
           <motion.p className="eyebrow" {...rise(0.05)}>
             For competitive programming problem setters
