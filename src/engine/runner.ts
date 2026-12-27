@@ -34,10 +34,15 @@ function exec(cmd: string, args: string[], input: string, timeoutMs: number): Pr
       child.kill("SIGKILL");
     };
     const timer = setTimeout(() => stop("TLE"), timeoutMs);
-    child.stdout.on("data", (chunk) => {
-      out += chunk;
-      if (out.length > OUTPUT_CAP) stop("OLE");
-    });
+   child.stdout.on("data", (chunk) => {
+       // Ignore trailing buffered chunks after SIGKILL is issued for OLE.
+         if (reason === "OLE") return;
+         out += chunk;
+         if (out.length > OUTPUT_CAP) {
+           out = out.slice(0, OUTPUT_CAP);
+           stop("OLE");
+         }
+       });
     child.stderr.on("data", (chunk) => {
       if (err.length < 4000) err += chunk;
     });
